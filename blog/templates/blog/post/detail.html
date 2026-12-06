@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block description %}{{ post.body|striptags|truncatewords:25 }}{% endblock %}
+{% block content %}
+<article class="wrap page-body">
+  <header class="page-head article"><a class="back-link" href="{% url 'blog:post_list' %}">Back to the journal</a><p class="eyebrow">EUDRYON JOURNAL</p><h1>{{ post.title }}</h1><p class="meta">Published {{ post.publish|date:"j F Y" }} by {{ post.author }}</p></header>
+  <div class="article article-body">{{ post.body|linebreaks }}</div>
+</article>
+{% endblock %}

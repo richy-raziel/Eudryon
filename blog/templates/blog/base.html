@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}Eudryon brings together technology, apps, games, and digital entertainment. Good roots. New possibilities.{% endblock %}">
+  <meta name="theme-color" content="#183e2e">
+  <title>{% block title %}Good roots. New possibilities.{% endblock %} | Eudryon</title>
+  <link rel="icon" type="image/png" href="{% static 'blog/images/eudryon-logo.png' %}">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="{% url 'home' %}" aria-label="Eudryon home">
+        <img src="{% static 'blog/images/eudryon-logo.png' %}" alt="" width="72" height="48">
+        <span>EUDRYON</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#focus">Our focus</a>
+        <a href="{% url 'blog:post_list' %}" {% if request.resolver_match.namespace == 'blog' %}aria-current="page"{% endif %}>Blog</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div><a class="footer-brand" href="{% url 'home' %}">EUDRYON</a><p>Good roots. New possibilities.</p></div>
+      <p>Ibadan, Nigeria<br><a href="tel:+2347087334891">+234 708 733 4891</a><br><a href="mailto:contact@eudryon.com">contact@eudryon.com</a><br><a href="mailto:info@eudryon.com">info@eudryon.com</a></p>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>&copy; {% now "Y" %} Eudryon</span>
+      <nav aria-label="Legal"><a href="{% url 'policy' %}">Privacy Policy</a><a href="{% url 'terms' %}">Terms &amp; Conditions</a></nav>
+    </div>
+  </footer>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
